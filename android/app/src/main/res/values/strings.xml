@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FitPath</string>
+    <string name="title_activity_main">FitPath</string>
+    <string name="package_name">com.pratik.fitpath</string>
+    <string name="custom_url_scheme">com.pratik.fitpath</string>
+</resources>

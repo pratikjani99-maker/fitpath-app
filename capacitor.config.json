@@ -1,0 +1,12 @@
+{
+  "appId": "com.pratik.fitpath",
+  "appName": "FitPath",
+  "webDir": "www",
+  "backgroundColor": "#F4F5EF",
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 900, "launchAutoHide": true, "backgroundColor": "#14170F", "showSpinner": false },
+    "LocalNotifications": { "iconColor": "#C8F03C" }
+  },
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "automatic" }
+}

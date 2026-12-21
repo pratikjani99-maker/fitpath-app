@@ -1,0 +1,27 @@
+APP NAME (30 chars max)
+FitPath – Workout, Yoga & Steps
+
+SHORT DESCRIPTION (80 chars max)
+Daily workout plan with 3D trainer, yoga, pranayama, diet and step counter.
+
+FULL DESCRIPTION
+FitPath builds a daily exercise plan around your height, weight, waist, age, medical history and the equipment you have.
+
+• Daily Pack: warm-up, main workout, yoga, pranayama (Anulom Vilom, Kapalbhati, Bhramari) and cool-down
+• "Short on time?" – a 15–20 minute version of the same day
+• Step-by-step 3D trainer for every exercise, with front, side and slow-motion views and a voice coach
+• Expert video links from trusted health sources and the Ministry of Ayush yoga protocol
+• Home or gym: pick your equipment (dumbbells, bench, cables, machines…) and get matching exercises for biceps, triceps, thighs, legs, chest and back
+• Rest between sets and gaps between exercises, plus what to wear
+• Step counter that works with the phone in your pocket, plus walk, run and cycle tracking
+• Daily goal achieved / not achieved, weekly targets and streaks
+• Daily diet plan with vegetarian options
+• Optional medical report upload to flag exercises to avoid
+• Full Gujarati language support
+• Your data stays on your phone. No account needed.
+
+FitPath is not a medical device. Ask your doctor before starting a new exercise programme.
+
+CATEGORY: Health & Fitness
+CONTENT RATING: Everyone
+PRIVACY POLICY URL: <your GitHub Pages link>/privacy.html
