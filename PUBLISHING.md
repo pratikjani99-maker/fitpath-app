@@ -4,7 +4,7 @@ Only you can do the final upload — both stores need your own developer account
 
 ## 0. Before anything
 1. Change the app ID if you like: `appId` in `capacitor.config.json` (now `com.pratik.fitpath`). It must be unique and **can never change after the first upload**. If you change it, also change `applicationId`/`namespace` in `android/app/build.gradle` and the bundle ID in Xcode.
-2. Fill the placeholders in `src/privacy.html` ([DATE YOU PUBLISH], [YOUR NAME], [YOUR EMAIL]) and host it (GitHub Pages does this automatically → `…/privacy.html`).
+2. `src/privacy.html` already has your name (Pratik) and contact email; update the date when the policy changes. It is hosted (GitHub Pages does this automatically → `…/privacy.html`).
 3. Have a native Gujarati speaker check the Gujarati text.
 4. Version: `versionCode` / `versionName` in `android/app/build.gradle`; Version / Build in Xcode. Increase for every update.
 
