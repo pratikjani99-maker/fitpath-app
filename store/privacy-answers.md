@@ -1,7 +1,15 @@
 # Store privacy forms — suggested answers
 
-These match how the app is built today (all data stays on the device, no account, no analytics, no ads).
-If you later add a server for AI report reading, update these answers.
+These match how the app is built today: data stays on the device unless the user turns on the optional
+Family dashboard sharing (Firebase). No analytics, no ads.
+
+**If you publish with Firebase configured, the app DOES collect data (when the user opts in). Use these:**
+- Google Play Data safety → Data collected: Name (Personal info); Health info (optional: conditions, report summary);
+  Fitness info (steps, workouts); Other user-generated content: none. Purpose: App functionality. Optional for user: Yes.
+  Shared with third parties: No (Firebase is your service provider). Encrypted in transit: Yes. Deletion: Yes, in app.
+- Apple App Privacy → Data Linked to the user: Name, Health, Fitness — used for App Functionality, not for tracking.
+
+**If firebase-config.js is left as null (no dashboard), use the answers below.**
 
 ## Google Play – Data safety
 - Does the app collect or share user data? **No** — data is stored only on the device and is never sent to you or third parties.

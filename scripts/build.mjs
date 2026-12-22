@@ -42,7 +42,12 @@ must('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js',
 must('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js', 'vendor/pdf.min.js');
 must('<meta name="theme-color" content="#14170F">',
   '<meta name="theme-color" content="#14170F">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icons/icon-192.png">\n<link rel="apple-touch-icon" href="icons/icon-192.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="FitPath">');
-const tail = `<script src="native.js"></script>
+const tail = `<script src="firebase-config.js"></script>
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-firestore-compat.js"></script>
+<script src="native.js"></script>
+<script src="sync.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'&&!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
 </body>`;
 const last = html.lastIndexOf('</body>');
@@ -51,6 +56,10 @@ fs.writeFileSync(path.join(www, 'index.html'), html);
 
 // 4. native bridge, PWA files, privacy policy, icons
 cp(path.join(root, 'src/native.js'), path.join(www, 'native.js'));
+cp(path.join(root, 'src/sync.js'), path.join(www, 'sync.js'));
+cp(path.join(root, 'src/firebase-config.js'), path.join(www, 'firebase-config.js'));
+for (const f of ['firebase-app-compat.js', 'firebase-auth-compat.js', 'firebase-firestore-compat.js']) cp(path.join(root, 'node_modules/firebase', f), path.join(www, 'vendor', f));
+cp(path.join(root, 'src/dashboard.html'), path.join(www, 'dashboard/index.html'));
 cp(path.join(root, 'src/privacy.html'), path.join(www, 'privacy.html'));
 for (const f of fs.readdirSync(path.join(root, 'assets/pwa'))) cp(path.join(root, 'assets/pwa', f), path.join(www, 'icons', f));
 fs.writeFileSync(path.join(www, 'manifest.webmanifest'), JSON.stringify({

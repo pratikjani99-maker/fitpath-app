@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FitPath – Family dashboard</title>
+<link rel="icon" href="../icons/icon-192.png">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{color-scheme:light;--bg:#F4F5EF;--card:#fff;--ink:#14170F;--ink2:#5d6355;--line:#E3E6DA;--lime:#C8F03C;--ok:#1e7a2e;--okbg:#e6f4e3;--warn:#9a5b00;--warnbg:#fdf0d8;--bad:#b42318;--badbg:#fde7e5;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;--grid:#ECEEE5}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101209;--card:#191c13;--ink:#EEF0E6;--ink2:#9da393;--line:#2b2f23;--okbg:#16301a;--ok:#7fd88b;--warnbg:#33260c;--warn:#f0b54a;--badbg:#3a1714;--bad:#ff8a80;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;--grid:#24281d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0;letter-spacing:-.01em}
+h1{font-size:22px}h2{font-size:16px}h3{font-size:14px}
+.muted{color:var(--ink2)}.tiny{font-size:12px}.small{font-size:13px}
+header{display:flex;align-items:center;gap:14px;padding:14px 24px;background:var(--ink);color:#fff;position:sticky;top:0;z-index:5}
+header .logo{width:30px;height:30px;border-radius:9px;background:var(--lime);display:grid;place-items:center;color:#14170F;font-weight:800;font-family:'Space Grotesk'}
+header .sp{flex:1}
+header select,header button{height:34px;border-radius:9px;border:1px solid #3a3f30;background:#22261a;color:#fff;padding:0 12px;font:inherit;cursor:pointer}
+header button.primary{background:var(--lime);color:#14170F;border-color:var(--lime);font-weight:600}
+main{max-width:1320px;margin:0 auto;padding:20px 24px 60px}
+.banner{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.kpi .v{font:700 28px/1.1 'Space Grotesk';margin-top:6px}.kpi .l{font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);text-align:left;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.row:hover td{background:color-mix(in srgb,var(--lime) 12%,transparent);cursor:pointer}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.c-ok{background:var(--okbg);color:var(--ok)}.c-warn{background:var(--warnbg);color:var(--warn)}.c-bad{background:var(--badbg);color:var(--bad)}.c-n{background:var(--grid);color:var(--ink2)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.who{display:flex;align-items:center;gap:8px;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 4px;font-size:12px;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 10px;font-size:12px;min-width:140px;box-shadow:0 6px 20px rgba(0,0,0,.2);opacity:0;transition:opacity .1s;z-index:3}
+.tip b{font-family:'Space Grotesk'}
+.tip .r{display:flex;justify-content:space-between;gap:12px}
+.feed{max-height:360px;overflow:auto}
+.feed div{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.login{max-width:380px;margin:9vh auto}
+.login input{width:100%;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;margin:4px 0 12px}
+.btn{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(620px,100%);background:var(--bg);border-left:1px solid var(--line);box-shadow:-10px 0 40px rgba(0,0,0,.15);transform:translateX(105%);transition:transform .2s;z-index:10;overflow:auto;padding:20px}
+.drawer.open{transform:none}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.mini .v{font:700 20px 'Space Grotesk'}.mini .l{font-size:11px;color:var(--ink2);text-transform:uppercase}
+.hide{display:none!important}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;height:30px;padding:0 10px;font:inherit;font-size:12px;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}main{padding:14px}header{padding:12px 14px;flex-wrap:wrap}.tblwrap{overflow:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">F</div><div><h1 style="font-size:17px">FitPath family dashboard</h1><div class="tiny" style="color:#b9bfad" id="sub">Activity shared from the FitPath app</div></div>
+  <div class="sp"></div>
+  <select id="range" aria-label="Date range" class="hide"><option value="7">Last 7 days</option><option value="14" selected>Last 14 days</option><option value="30">Last 30 days</option></select>
+  <button id="csv" class="hide">Export CSV</button>
+  <button id="out" class="hide">Sign out</button>
+</header>
+
+<main id="app"></main>
+
+<aside class="drawer" id="drawer" aria-label="Member details"></aside>
+<div class="tip" id="tip"></div>
+
+<script src="../firebase-config.js"></script>
+<script src="../vendor/firebase-app-compat.js"></script>
+<script src="../vendor/firebase-auth-compat.js"></script>
+<script src="../vendor/firebase-firestore-compat.js"></script>
+<script>
+const CFG=window.FITPATH_FIREBASE;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>(n==null||isNaN(n))?'–':Math.round(n).toLocaleString('en-IN');
+const dkey=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+const SER=['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'];
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let D={users:[],days:{},workouts:{},demo:false};let RANGE=14;let SORT={k:'lastActive',dir:-1};let auth=null,db=null,unsub=[];
+
+/* ---------------- start ---------------- */
+function boot(){
+  if(!CFG){setupScreen();return}
+  try{const app=firebase.apps.find(x=>x.name==='dashboard')||firebase.initializeApp(CFG,'dashboard');/* own sign-in, separate from the app's */auth=firebase.auth(app);db=firebase.firestore(app)}catch(e){setupScreen(String(e.message||e));return}
+  auth.onAuthStateChanged(u=>{if(u&&!u.isAnonymous){live()}else loginScreen()});
+}
+function setupScreen(err){
+  $('app').innerHTML=`<div class="card login"><h2>Firebase is not set up yet</h2><p class="small muted">Paste your Firebase web config into <b>src/firebase-config.js</b> (see FIREBASE-SETUP.md). Then the app can share activity and this dashboard can show it.</p>${err?`<p class="err">${esc(err)}</p>`:''}<button class="btn dark" id="demoBtn">View demo with sample data</button></div>`;
+  $('demoBtn').onclick=demo;
+}
+function loginScreen(msg){
+  hdr(false);
+  $('app').innerHTML=`<form class="card login" id="lf"><h2>Admin sign-in</h2><p class="small muted">Only the dashboard admin account can see family activity.</p>
+  <label class="small">Email<input id="em" type="email" autocomplete="username" required></label>
+  <label class="small">Password<input id="pw" type="password" autocomplete="current-password" required></label>
+  <p class="err" id="le">${esc(msg||'')}</p><button class="btn dark" style="width:100%">Sign in</button>
+  <p class="tiny muted" style="margin-top:14px">No account yet? Create it in Firebase console → Authentication → Users → Add user, then add its UID to firestore.rules.</p>
+  <button type="button" class="btn" id="demoBtn" style="width:100%;margin-top:6px">View demo with sample data</button></form>`;
+  $('lf').onsubmit=async e=>{e.preventDefault();$('le').textContent='Signing in…';try{await auth.signInWithEmailAndPassword($('em').value.trim(),$('pw').value)}catch(err){$('le').textContent=err.code==='auth/invalid-credential'||err.code==='auth/wrong-password'?'Email or password is wrong.':String(err.message||err)}};
+  $('demoBtn').onclick=demo;
+}
+function hdr(on){for(const id of ['range','csv','out'])$(id).classList.toggle('hide',!on)}
+
+/* ---------------- live data ---------------- */
+function live(){
+  hdr(true);$('out').textContent='Sign out';$('app').innerHTML='<p class="muted">Loading family activity…</p>';
+  unsub.forEach(f=>f());unsub=[];
+  const t=setTimeout(()=>{if(!D.users.length)$('app').innerHTML='<div class="card"><h2>Nothing yet</h2><p class="muted small">No one has turned on sharing yet, or this account is not the admin in firestore.rules. In the app: Profile → Family dashboard → Share my name and activity.</p></div>'},10000);
+  unsub.push(db.collection('users').onSnapshot(async snap=>{clearTimeout(t);
+    D.users=snap.docs.map(d=>Object.assign({uid:d.id},d.data()));await loadDays();draw()},
+    err=>{clearTimeout(t);$('app').innerHTML=`<div class="card"><h2>Can't read the data</h2><p class="err">${esc(err.code==='permission-denied'?'This account is not allowed to read family data. Put its UID in firestore.rules (isAdmin) and publish the rules.':err.message)}</p></div>`}));
+}
+async function loadDays(){
+  if(D.demo)return;const from=new Date();from.setDate(from.getDate()-29);const f=dkey(from);
+  await Promise.all(D.users.map(async u=>{
+    const [ds,ws]=await Promise.all([db.collection('users').doc(u.uid).collection('days').where('date','>=',f).get(),db.collection('users').doc(u.uid).collection('workouts').where('date','>=',f).get()]);
+    D.days[u.uid]={};ds.docs.forEach(x=>{const v=x.data();D.days[u.uid][v.date]=v});
+    D.workouts[u.uid]=ws.docs.map(x=>x.data());
+  }));
+}
+
+/* ---------------- demo data (clearly marked) ---------------- */
+function demo(){
+  D={users:[],days:{},workouts:{},demo:true};let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const ppl=[['Pratik (sample)','M',36,170,105,92,['High BP']],['Sample member A','F',33,158,64,80,[]],['Sample member B','M',62,168,78,96,['Knee pain','Diabetes']],['Sample member C','F',58,155,70,88,['Thyroid']]];
+  const EXN=['Bodyweight squat','Wall push-up','Surya Namaskar','Anulom Vilom','Kapalbhati','Dumbbell biceps curl','Plank','Brisk walk','Tadasana','Glute bridge'];
+  ppl.forEach((p,i)=>{const uid='demo'+i;D.days[uid]={};D.workouts[uid]=[];let st=0;
+    for(let k=29;k>=0;k--){const d=new Date();d.setDate(d.getDate()-k);const key=dkey(d);if(r()<.08&&k)continue;
+      const steps=Math.round((i===2?4200:7000)+r()*6000-(d.getDay()===0?2500:0));const total=6+Math.round(r()*3);const done=k===0?Math.round(total*r()):(r()<.7?total:Math.round(total*r()));
+      const ach=done===total&&steps>=(i===2?5000:8000);st=ach?st+1:0;
+      D.days[uid][key]={date:key,steps,activeMin:Math.round(20+r()*45),kcal:Math.round(150+r()*350),done,total,workoutDone:done===total,achieved:ach,water:Math.round(4+r()*5),plan:['Full body','Yoga & mobility','Cardio','Strength (gym)'][(k+i)%4],mode:r()<.25?'quick':'full',acts:[{type:['walk','run','cycle'][Math.floor(r()*3)],mins:Math.round(15+r()*35)}]};
+      for(let j=0;j<done;j++)D.workouts[uid].push({date:key,exId:'x'+j,name:EXN[(j+i+k)%EXN.length],group:'',sets:2+Math.round(r())});
+    }
+    const t=D.days[uid][dkey(new Date())]||{};
+    D.users.push({uid,name:p[0],platform:['android','ios','android','web'][i],lastActiveLocal:new Date(Date.now()-r()*8*3600e3).toISOString(),today:t,streak:st,where:['home','gym','home','park'][i],
+      body:i===3?null:{age:p[2],sex:p[1],heightCm:p[3],weightKg:p[4],waistCm:p[5],bmi:Math.round(p[4]/((p[3]/100)**2)*10)/10,weights:Array.from({length:6},(_,j)=>({d:dkey(new Date(Date.now()-(25-j*5)*864e5)),w:Math.round((p[4]+2.5-j*.5)*10)/10}))},
+      medical:i===1?null:{conditions:p[6],report:null}});
+  });
+  hdr(true);$('out').textContent=CFG?'Exit demo':'Close demo';draw();
+}
+
+/* ---------------- render ---------------- */
+function rangeKeys(){const a=[];for(let i=RANGE-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);a.push(dkey(d))}return a}
+function lastActive(u){const t=u.lastActive&&u.lastActive.toDate?u.lastActive.toDate():(u.lastActiveLocal?new Date(u.lastActiveLocal):null);return t}
+function ago(t){if(!t)return'–';const s=(Date.now()-t)/1000;if(s<90)return'just now';if(s<3600)return Math.round(s/60)+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';return Math.round(s/86400)+' d ago'}
+function colorOf(uid){const ids=D.users.slice().sort((a,b)=>String(a.uid).localeCompare(b.uid)).map(u=>u.uid);const i=ids.indexOf(uid);return i<8?css(SER[i]):css('--ink2')}
+function today(u){const k=dkey(new Date());return (D.days[u.uid]||{})[k]||((u.today&&u.today.date===k)?u.today:null)}
+
+function draw(){
+  const keys=rangeKeys(),tk=keys[keys.length-1];const U=D.users;
+  const act=U.filter(u=>{const t=lastActive(u);return t&&dkey(t)===tk}).length;
+  const met=U.filter(u=>{const t=today(u);return t&&t.achieved}).length;
+  const stepsT=U.reduce((a,u)=>a+((today(u)||{}).steps||0),0);
+  const wk=U.reduce((a,u)=>a+(D.workouts[u.uid]||[]).filter(w=>w.date>=keys[0]).length,0);
+  const rows=U.map(u=>{const t=today(u)||{};const la=lastActive(u);return{u,la,steps:t.steps||0,done:t.done||0,total:t.total||0,ach:!!t.achieved,streak:u.streak||0,w:u.body&&u.body.weightKg,bmi:u.body&&u.body.bmi,goals:keys.filter(k=>((D.days[u.uid]||{})[k]||{}).achieved).length}});
+  const sk={name:r=>r.u.name.toLowerCase(),lastActive:r=>r.la?r.la.getTime():0,steps:r=>r.steps,done:r=>r.done/(r.total||1),streak:r=>r.streak,goals:r=>r.goals,w:r=>r.w||0,bmi:r=>r.bmi||0}[SORT.k];
+  rows.sort((a,b)=>{const x=sk(a),y=sk(b);return(x>y?1:x<y?-1:0)*SORT.dir});
+  const th=(k,l,n)=>`<th data-k="${k}" class="${n?'num':''}">${l}${SORT.k===k?(SORT.dir>0?' ▲':' ▼'):''}</th>`;
+  $('sub').textContent=(D.demo?'DEMO – sample data, not real people · ':'')+U.length+' members sharing · updated '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  $('app').innerHTML=`${D.demo?'<div class="banner"><b>Demo mode.</b> These are invented sample members so you can see how the dashboard works. Real data appears after Firebase is set up and family members turn on sharing in the app.</div>':''}
+  <div class="kpis">
+   <div class="card kpi"><div class="l">Members sharing</div><div class="v">${U.length}</div></div>
+   <div class="card kpi"><div class="l">Active today</div><div class="v">${act}<span class="muted" style="font-size:16px"> / ${U.length}</span></div></div>
+   <div class="card kpi"><div class="l">Daily goal met today</div><div class="v">${met}<span class="muted" style="font-size:16px"> / ${U.length}</span></div></div>
+   <div class="card kpi"><div class="l">Steps today (all)</div><div class="v">${fmt(stepsT)}</div></div>
+   <div class="card kpi"><div class="l">Exercises done · ${RANGE} d</div><div class="v">${fmt(wk)}</div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Members</h2><span class="tiny muted">Click a member for details. Sort by clicking a column.</span></div>
+  <div class="tblwrap"><table><thead><tr>${th('name','Member')}${th('lastActive','Last active')}${th('steps','Steps today',1)}${th('done','Workout today')}<th>Goal today</th>${th('goals','Goals met · '+RANGE+' d',1)}${th('streak','Streak',1)}${th('w','Weight',1)}${th('bmi','BMI',1)}<th>Health notes</th></tr></thead><tbody>
+  ${rows.map(r=>{const u=r.u;const pct=r.total?Math.round(r.done/r.total*100):0;const bc=r.bmi?(r.bmi>=30?'c-bad':r.bmi>=25?'c-warn':'c-ok'):'';const cond=u.medical&&u.medical.conditions&&u.medical.conditions.length?u.medical.conditions.map(esc).join(', '):(u.medical?'None listed':'<span class="muted">Not shared</span>');
+   return `<tr class="row" data-u="${esc(u.uid)}"><td><span class="who"><span class="dot" style="background:${colorOf(u.uid)}"></span>${esc(u.name)}</span><span class="tiny muted">${esc(u.platform||'')}${u.where?' · '+esc(u.where):''}</span></td>
+   <td class="small">${ago(r.la)}</td><td class="num">${fmt(r.steps)}</td>
+   <td>${r.total?`<span class="chip ${pct===100?'c-ok':pct>0?'c-warn':'c-n'}">${r.done}/${r.total}</span>`:'<span class="chip c-n">–</span>'}</td>
+   <td>${r.ach?'<span class="chip c-ok">✓ Achieved</span>':'<span class="chip c-n">Not yet</span>'}</td>
+   <td class="num">${r.goals}/${RANGE}</td><td class="num">${r.streak?r.streak+' d':'–'}</td>
+   <td class="num">${r.w?r.w+' kg':'<span class="muted">–</span>'}</td><td class="num">${r.bmi?`<span class="chip ${bc}">${r.bmi}</span>`:'<span class="muted">–</span>'}</td><td class="small">${cond}</td></tr>`}).join('')||'<tr><td colspan="10" class="muted">No members yet.</td></tr>'}
+  </tbody></table></div></div>
+  <div class="grid2">
+   <div class="card"><h2>Daily steps</h2><div class="legend" id="lg1"></div><div class="chart" id="c1"></div></div>
+   <div class="card"><h2>Recent exercises</h2><div class="feed small" id="feed"></div></div>
+  </div>
+  <div class="card"><h2>Members who met their daily goal</h2><p class="tiny muted" style="margin:2px 0 6px">Goal = full workout done and step target reached.</p><div class="chart" id="c2"></div></div>`;
+  document.querySelectorAll('th[data-k]').forEach(t=>t.onclick=()=>{const k=t.dataset.k;SORT=SORT.k===k?{k,dir:-SORT.dir}:{k,dir:k==='name'?1:-1};draw()});
+  document.querySelectorAll('tr.row').forEach(t=>t.onclick=()=>detail(t.dataset.u));
+  stepsChart(keys);goalChart(keys);feed();
+}
+
+function niceMax(v){if(v<=0)return 10;const p=Math.pow(10,Math.floor(Math.log10(v)));const n=v/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p}
+const DM=k=>new Date(k+'T12:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+function frame(W,H,M,max,keys,yfmt){let g='';for(let i=0;i<=4;i++){const y=M.t+(H-M.t-M.b)*(1-i/4);g+=`<line x1="${M.l}" x2="${W-M.r}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="1"/><text x="${M.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--ink2)">${yfmt(max*i/4)}</text>`}
+ const step=Math.ceil(keys.length/7);keys.forEach((k,i)=>{if(i%step&&i!==keys.length-1)return;const x=M.l+(W-M.l-M.r)*(keys.length===1?.5:i/(keys.length-1));g+=`<text x="${x}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--ink2)">${DM(k)}</text>`});return g}
+function stepsChart(keys){
+  const W=760,H=280,M={l:52,r:140,t:14,b:26};const U=D.users.slice(0,8);const el=$('c1');
+  const val=(u,k)=>{const d=(D.days[u.uid]||{})[k];return d?d.steps:null};
+  const max=niceMax(Math.max(1,...U.flatMap(u=>keys.map(k=>val(u,k)||0))));
+  const X=i=>M.l+(W-M.l-M.r)*(keys.length===1?.5:i/(keys.length-1)),Y=v=>M.t+(H-M.t-M.b)*(1-v/max);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily steps per member">${frame(W,H,M,max,keys,v=>v>=1000?Math.round(v/1000)+'k':v)}`;
+  const ends=[];
+  U.forEach(u=>{const c=colorOf(u.uid);let p='',pen=false;keys.forEach((k,i)=>{const v=val(u,k);if(v==null){pen=false;return}p+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true});
+    s+=`<path d="${p}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    for(let i=keys.length-1;i>=0;i--){const v=val(u,keys[i]);if(v!=null){ends.push({u,c,y:Y(v),x:X(i)});break}}});
+  if(U.length<=4){ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<17)ends[i].y=ends[i-1].y+17;
+    ends.forEach(e=>{s+=`<circle cx="${e.x}" cy="${e.y}" r="4" fill="${e.c}" stroke="var(--card)" stroke-width="2"/><text x="${W-M.r+10}" y="${e.y+4}" font-size="12" fill="var(--ink)">${esc(e.u.name.length>19?e.u.name.slice(0,18)+'…':e.u.name)}</text>`})}
+  s+=`<line id="xh" x1="0" x2="0" y1="${M.t}" y2="${H-M.b}" stroke="var(--ink2)" stroke-dasharray="3 3" opacity="0"/><rect x="${M.l}" y="${M.t}" width="${W-M.l-M.r}" height="${H-M.t-M.b}" fill="transparent" id="hit1"/></svg>`;
+  el.innerHTML=s;$('lg1').innerHTML=U.map(u=>`<span><span class="dot" style="background:${colorOf(u.uid)}"></span>${esc(u.name)}</span>`).join('');
+  const svg=el.querySelector('svg'),xh=svg.querySelector('#xh');
+  svg.querySelector('#hit1').addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(keys.length-1,Math.round((x-M.l)/(W-M.l-M.r)*(keys.length-1))));
+    xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.setAttribute('opacity',1);
+    tip(e,`<b>${DM(keys[i])}</b>`+U.map(u=>{const v=val(u,keys[i]);return `<div class="r"><span><span class="dot" style="background:${colorOf(u.uid)}"></span> ${esc(u.name)}</span><b>${v==null?'–':fmt(v)}</b></div>`}).join(''))});
+  svg.querySelector('#hit1').addEventListener('mouseleave',()=>{xh.setAttribute('opacity',0);untip()});
+}
+function goalChart(keys){
+  const W=1240,H=200,M={l:40,r:16,t:12,b:26};const el=$('c2');const U=D.users;
+  const cnt=keys.map(k=>U.filter(u=>((D.days[u.uid]||{})[k]||{}).achieved).length);const max=Math.max(1,U.length);
+  const bw=(W-M.l-M.r)/keys.length;const Y=v=>M.t+(H-M.t-M.b)*(1-v/max);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Members who met their goal per day">`;
+  for(let i=0;i<=Math.min(4,max);i++){const v=max*i/Math.min(4,max);const y=Y(v);s+=`<line x1="${M.l}" x2="${W-M.r}" y1="${y}" y2="${y}" stroke="var(--grid)"/><text x="${M.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--ink2)">${Math.round(v)}</text>`}
+  const step=Math.ceil(keys.length/10);
+  keys.forEach((k,i)=>{const x=M.l+i*bw+2,w=Math.max(2,bw-4);const v=cnt[i];const y=Y(v),h=H-M.b-y;
+    if(v>0)s+=`<path d="M${x} ${H-M.b}V${y+4}Q${x} ${y} ${x+4} ${y}H${x+w-4}Q${x+w} ${y} ${x+w} ${y+4}V${H-M.b}Z" fill="${css('--s6')}"/>`;
+    s+=`<rect x="${M.l+i*bw}" y="${M.t}" width="${bw}" height="${H-M.t-M.b}" fill="transparent" data-i="${i}" class="hb"/>`;
+    if(!(i%step)||i===keys.length-1)s+=`<text x="${x+w/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--ink2)">${DM(k)}</text>`});
+  s+='</svg>';el.innerHTML=s;
+  el.querySelectorAll('.hb').forEach(r=>{r.addEventListener('mousemove',e=>{const i=+r.dataset.i;const who=U.filter(u=>((D.days[u.uid]||{})[keys[i]]||{}).achieved).map(u=>esc(u.name));tip(e,`<b>${DM(keys[i])}</b><div class="r"><span>Goal met</span><b>${cnt[i]} of ${U.length}</b></div>${who.length?'<div class="muted" style="color:inherit;opacity:.75">'+who.join(', ')+'</div>':''}`)});r.addEventListener('mouseleave',untip)});
+}
+function feed(){
+  const all=D.users.flatMap(u=>(D.workouts[u.uid]||[]).map(w=>({u,w}))).sort((a,b)=>(b.w.date+(b.w.at&&b.w.at.seconds||0)).localeCompare(a.w.date+(a.w.at&&a.w.at.seconds||0))).slice(0,40);
+  $('feed').innerHTML=all.map(({u,w})=>`<div><span class="dot" style="background:${colorOf(u.uid)}"></span><span style="flex:1"><b>${esc(u.name)}</b> · ${esc(w.name)}${w.sets?` <span class="muted">× ${w.sets} sets</span>`:''}</span><span class="tiny muted">${DM(w.date)}</span></div>`).join('')||'<p class="muted">No exercises logged yet.</p>';
+}
+function tip(e,h){const t=$('tip');t.innerHTML=h;t.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-t.offsetWidth-10),y=Math.min(e.clientY+14,innerHeight-t.offsetHeight-10);t.style.left=x+scrollX+'px';t.style.top=y+scrollY+'px';t.style.position='absolute'}
+function untip(){$('tip').style.opacity=0}
+
+function detail(uid){
+  const u=D.users.find(x=>x.uid===uid);if(!u)return;const days=D.days[uid]||{};const keys=Object.keys(days).sort().reverse().slice(0,30);const b=u.body,m=u.medical;
+  const ws=(D.workouts[uid]||[]).slice().sort((a,c)=>c.date.localeCompare(a.date));
+  const byEx={};ws.forEach(w=>byEx[w.name]=(byEx[w.name]||0)+1);const top=Object.entries(byEx).sort((a,c)=>c[1]-a[1]).slice(0,8);
+  const wt=b&&b.weights&&b.weights.length>1?spark(b.weights.map(x=>x.w)):'';
+  $('drawer').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="who"><span class="dot" style="background:${colorOf(uid)}"></span>${esc(u.name)}</h2><button class="btn" id="dx">Close</button></div>
+  <p class="tiny muted">Last active ${ago(lastActive(u))} · ${esc(u.platform||'')} · works out at ${esc(u.where||'–')}</p>
+  <div class="dgrid"><div class="card mini"><div class="l">Streak</div><div class="v">${u.streak||0} d</div></div><div class="card mini"><div class="l">Goals met (30 d)</div><div class="v">${keys.filter(k=>days[k].achieved).length}</div></div><div class="card mini"><div class="l">Avg steps</div><div class="v">${fmt(keys.reduce((a,k)=>a+days[k].steps,0)/(keys.length||1))}</div></div></div>
+  <div class="card" style="margin-bottom:12px"><h3>Body stats</h3>${b?`<p class="small" style="margin:6px 0">Age ${esc(b.age||'–')} · ${b.sex==='F'?'Female':b.sex==='M'?'Male':'–'} · Height ${esc(b.heightCm||'–')} cm · Weight <b>${esc(b.weightKg||'–')} kg</b> · Waist ${b.waistCm?esc(b.waistCm)+' cm ('+Math.round(b.waistCm/2.54)+' in)':'–'} · BMI <b>${esc(b.bmi||'–')}</b>${b.goalWeightKg?' · Goal '+esc(b.goalWeightKg)+' kg':''}</p>${wt?`<div class="tiny muted">Weight trend</div>${wt}`:''}`:'<p class="small muted">Not shared by this member.</p>'}</div>
+  <div class="card" style="margin-bottom:12px"><h3>Health notes</h3>${m?`<p class="small" style="margin:6px 0">Conditions: ${m.conditions&&m.conditions.length?m.conditions.map(esc).join(', '):'none listed'}</p>${m.report?`<p class="small" style="margin:6px 0"><b>Report (${esc(m.report.date)}):</b> ${esc(m.report.summary||m.report.type)}</p>${m.report.avoid&&m.report.avoid.length?`<p class="small muted">Exercises to avoid: ${m.report.avoid.map(esc).join(', ')}</p>`:''}${m.report.seeDoctorFirst?'<span class="chip c-bad">See doctor before exercising</span>':''}`:''}`:'<p class="small muted">Not shared by this member.</p>'}</div>
+  <div class="card" style="margin-bottom:12px"><h3>Most-done exercises (30 d)</h3>${top.length?`<table style="margin-top:6px">${top.map(([n,c])=>`<tr><td class="small">${esc(n)}</td><td class="num small">${c}×</td></tr>`).join('')}</table>`:'<p class="small muted">None yet.</p>'}</div>
+  <div class="card"><h3>Day by day</h3><table style="margin-top:6px"><thead><tr><th>Date</th><th>Plan</th><th class="num">Steps</th><th class="num">Active min</th><th>Workout</th><th>Goal</th></tr></thead><tbody>
+  ${keys.map(k=>{const d=days[k];return `<tr><td class="small">${DM(k)}</td><td class="small">${esc(d.plan||'')}${d.mode==='quick'?' <span class="chip c-n">quick</span>':''}</td><td class="num">${fmt(d.steps)}</td><td class="num">${fmt(d.activeMin)}</td><td><span class="chip ${d.workoutDone?'c-ok':d.done?'c-warn':'c-n'}">${d.done}/${d.total}</span></td><td>${d.achieved?'<span class="chip c-ok">✓</span>':'<span class="chip c-n">–</span>'}</td></tr>`}).join('')||'<tr><td colspan="6" class="muted">No days yet.</td></tr>'}</tbody></table></div>`;
+  $('drawer').classList.add('open');$('dx').onclick=()=>$('drawer').classList.remove('open');
+}
+function spark(v){const W=540,H=70;const mn=Math.min(...v)-0.5,mx=Math.max(...v)+0.5;const X=i=>8+i*(W-16)/(v.length-1),Y=x=>6+(H-12)*(1-(x-mn)/(mx-mn));
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><path d="${v.map((x,i)=>(i?'L':'M')+X(i)+' '+Y(x)).join('')}" fill="none" stroke="${css('--s1')}" stroke-width="2"/>${v.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x)}" r="4" fill="${css('--s1')}" stroke="var(--card)" stroke-width="2"><title>${x} kg</title></circle>`).join('')}<text x="${X(0)}" y="${H}" font-size="11" fill="var(--ink2)">${v[0]} kg</text><text x="${X(v.length-1)}" y="${H}" font-size="11" text-anchor="end" fill="var(--ink2)">${v[v.length-1]} kg</text></svg>`}
+
+function csv(){
+  const rows=[['member','date','plan','steps','active_min','kcal','exercises_done','exercises_total','goal_met','water_glasses']];
+  D.users.forEach(u=>Object.values(D.days[u.uid]||{}).sort((a,b)=>a.date.localeCompare(b.date)).forEach(d=>rows.push([u.name,d.date,d.plan,d.steps,d.activeMin,d.kcal,d.done,d.total,d.achieved?'yes':'no',d.water])));
+  const q=x=>{x=String(x==null?'':x);if(/^[=+\-@]/.test(x))x="'"+x;return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='fitpath-family-'+dkey(new Date())+'.csv';a.click();
+}
+$('range').onchange=e=>{RANGE=+e.target.value;draw()};
+$('csv').onclick=csv;
+$('out').onclick=()=>{if(D.demo){D={users:[],days:{},workouts:{},demo:false};hdr(false);CFG?loginScreen():setupScreen();return}unsub.forEach(f=>f());auth.signOut()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('drawer').classList.remove('open')});
+boot();
+</script>
+</body>
+</html>

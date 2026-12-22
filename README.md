@@ -6,7 +6,8 @@ gym equipment exercises, diet, background step counter, Gujarati language.
 ## Folder map
 | Folder | What it is |
 |---|---|
-| `src/` | The app itself (`index.html`), the phone bridge (`native.js`), `privacy.html` |
+| `src/` | The app itself (`index.html`), the phone bridge (`native.js`), family sync (`sync.js`, `firebase-config.js`), the dashboard (`dashboard.html`), `privacy.html` |
+| `firestore.rules` | Security rules for the family dashboard database |
 | `scripts/build.mjs` | Builds `www/` — bundles fonts, three.js and pdf.js so the app works **offline** |
 | `android/` | Android Studio project (custom background step-counter service in `app/src/main/java/com/pratik/fitpath/`) |
 | `ios/` | Xcode project (steps via Apple's motion sensor) |
@@ -31,4 +32,4 @@ After any change in `src/`, run `npm run build && npx cap sync` again.
 - **Any phone:** the "Web app" workflow publishes to GitHub Pages. Open the link in Chrome/Safari → *Add to Home Screen*.
   (The web version counts steps only while the screen is on.)
 
-See **PUBLISHING.md** for Google Play and App Store.
+See **PUBLISHING.md** for Google Play and App Store, and **FIREBASE-SETUP.md** for the family dashboard.

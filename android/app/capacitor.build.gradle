@@ -8,13 +8,13 @@ android {
 }
 
 dependencies {
+    implementation project(':capacitor-community-keep-awake')
+    implementation project(':capacitor-community-text-to-speech')
     implementation project(':capacitor-app')
     implementation project(':capacitor-haptics')
     implementation project(':capacitor-local-notifications')
     implementation project(':capacitor-splash-screen')
     implementation project(':capacitor-status-bar')
-    implementation project(':capacitor-community-keep-awake')
-    implementation project(':capacitor-community-text-to-speech')
     implementation project(':capgo-capacitor-pedometer')
 
 }

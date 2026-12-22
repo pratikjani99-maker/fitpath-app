@@ -18,7 +18,7 @@ li{margin:4px 0}
 <p class="muted">Last updated: <span class="fill">[DATE YOU PUBLISH]</span> · Developer: <span class="fill">[YOUR NAME]</span> · Contact: <span class="fill">[YOUR EMAIL]</span></p>
 
 <h2>In short</h2>
-<p>FitPath keeps your fitness data on your own phone. There is no account, no advertising and no tracking. We do not sell or share your data.</p>
+<p>FitPath keeps your fitness data on your own phone. There is no advertising and no tracking, and we never sell your data. Data leaves your phone only if you turn on <b>Family dashboard</b> sharing yourself.</p>
 
 <h2>What the app stores, and where</h2>
 <ul>
@@ -27,7 +27,17 @@ li{margin:4px 0}
 <li><b>Activity:</b> steps, walks, runs and rides (time, distance, calories), workouts done and weights lifted.</li>
 <li><b>Diet:</b> meals marked eaten, foods logged and water.</li>
 </ul>
-<p>All of this is saved only in the app's storage on your device. It is never uploaded to a FitPath server; FitPath has no server.</p>
+<p>All of this is saved in the app's storage on your device.</p>
+
+<h2>Family dashboard (optional, off by default)</h2>
+<p>If you turn on <b>Profile → Family dashboard → Share my name and activity</b>, the app sends the following to a Google Firebase database run by the dashboard admin ([YOUR NAME]):</p>
+<ul>
+<li><b>Always, when sharing is on:</b> your name, daily steps, active minutes, calories burned, exercises completed, whether you met your daily goal, your streak, where you work out, and the type of phone.</li>
+<li><b>Only if you also turn on "body stats":</b> age, sex, height, weight, waist, BMI, goal weight and weight history.</li>
+<li><b>Only if you also turn on "medical details":</b> the health conditions you selected and the summary of your medical report. This is sensitive health information.</li>
+</ul>
+<p>Only the dashboard admin can read it. Your phone uses an anonymous sign-in, so no email or phone number is sent. Data is stored by Google Firebase (Google Cloud) and sent over an encrypted connection. It is used only to show your progress on the family dashboard.</p>
+<p>You can change these switches at any time. <b>Stop and delete shared data</b> removes everything your phone has sent. You can also ask the admin at [YOUR EMAIL] to delete it.</p>
 
 <h2>Phone permissions and why</h2>
 <ul>
@@ -44,7 +54,7 @@ li{margin:4px 0}
 <p>FitPath is meant for adults aged 18 and over.</p>
 
 <h2>Deleting your data</h2>
-<p>Open Profile → Settings → <b>Reset all data</b>, or uninstall the app. Both remove everything FitPath stored.</p>
+<p>Open Profile → Settings → <b>Reset all data</b>, or uninstall the app. Both remove everything FitPath stored on the phone. If you shared with the family dashboard, first use <b>Stop and delete shared data</b> in Profile.</p>
 
 <h2>Not medical advice</h2>
 <p>FitPath gives general fitness guidance. It does not diagnose or treat any condition. Check with your doctor before starting a new exercise or diet plan, especially if you have a heart condition, high BP, diabetes, are pregnant or have had recent surgery.</p>
