@@ -26,6 +26,13 @@ Only you can do the final upload — both stores need your own developer account
 5. Product → Archive → Distribute App → App Store Connect → Upload.
 6. https://appstoreconnect.apple.com → My Apps → + New App → fill listing (English, add Gujarati text in the description), App Privacy = "Data Not Collected", screenshots (6.9" iPhone), then Submit for Review. TestFlight lets you test on your iPhone first.
 
+## 2b. Try it on your own iPhone without the App Store (free Apple ID)
+1. Download `FitPath-unsigned.ipa` from the GitHub release **latest-ios**.
+2. On a Windows PC or Mac install **Sideloadly** (sideloadly.io) and iTunes/Apple Devices app (Windows).
+3. Connect the iPhone by cable → drag the .ipa into Sideloadly → enter your Apple ID → Start.
+4. iPhone: Settings → General → VPN & Device Management → trust your Apple ID. Also turn on Settings → Privacy & Security → **Developer Mode** and restart.
+5. With a free Apple ID the app stops opening after **7 days**; just repeat step 3. A paid developer account (or TestFlight) removes this limit.
+
 ## 3. AI medical-report reading inside the store app
 In the prototype the report is read by Claude through the artifact page. A store app can't use that, so the app falls back
 to the built-in keyword scan. To add AI later, run your own small server that holds the API key and set

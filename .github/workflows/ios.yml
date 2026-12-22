@@ -8,9 +8,13 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-latest
+    timeout-minutes: 45
     steps:
       - name: Get the code (SHA-256 repository)
         run: |
@@ -27,8 +31,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build && npx cap sync ios
-      - name: Build for the iOS Simulator (no signing needed)
+      - name: Build the iPhone app (unsigned)
         run: |
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Package FitPath-unsigned.ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qr FitPath-unsigned.ipa Payload
+          ls -la FitPath-unsigned.ipa
+      - name: Publish IPA as a download link (GitHub Release "latest-ios")
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest-ios --cleanup-tag -y || true
+          gh release create latest-ios FitPath-unsigned.ipa --title "FitPath – iPhone (sideload)" --latest=false \
+            --notes "Unsigned iPhone app. Install it with Sideloadly or AltStore using your Apple ID (see PUBLISHING.md). Built from ${GITHUB_SHA::7}."
